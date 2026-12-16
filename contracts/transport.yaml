@@ -1,0 +1,25 @@
+# Transport-only example: one message per second. No payload extractor needed.
+version: 3
+mode: enforce
+protected_topics:
+  - name: /timefence/demo
+    endpoint:
+      reliability: reliable
+      history: keep_last
+      depth: 10
+    temporal:
+      publisher_policy: pin_first
+      enforce_sequence_order: true
+      enforce_source_timestamp_order: true
+      expected_period_ms: 1000.0
+      period_tolerance_ms: 200.0
+      maximum_transport_delay_ms: 200.0
+      maximum_queue_age_ms: 300.0
+    actions:
+      unexpected_publisher: drop
+      sequence_violation: drop
+      timestamp_regression: drop
+      too_fast: drop
+      too_slow: warn
+      transport_delay: drop
+      queue_age: drop

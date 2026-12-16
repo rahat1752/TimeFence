@@ -1,0 +1,33 @@
+# Example: 20 Hz PoseStamped parent state, synchronized system clocks.
+version: 3
+mode: enforce
+protected_topics:
+  - name: /coordination/parent_state
+    endpoint:
+      reliability: reliable
+      history: keep_last
+      depth: 10
+    temporal:
+      publisher_policy: pin_first
+      enforce_sequence_order: true
+      enforce_source_timestamp_order: true
+      expected_period_ms: 50
+      period_tolerance_ms: 20
+    payload:
+      extractor_library: libtimefence_pose_stamped_extractor.so
+      clock_domain: system
+      require_metadata: true
+      enforce_sample_timestamp_order: true
+      maximum_sample_age_ms: 150
+      maximum_future_skew_ms: 20
+    actions:
+      unexpected_publisher: drop
+      sequence_violation: drop
+      timestamp_regression: drop
+      too_fast: drop
+      too_slow: warn
+      payload_metadata_missing: drop
+      sample_timestamp_violation: drop
+      sample_age: drop
+      sample_in_future: drop
+      clock_unavailable: drop

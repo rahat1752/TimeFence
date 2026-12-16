@@ -1,0 +1,68 @@
+# Example: 10 Hz Image and PointCloud2; acquisition stamps use system time.
+version: 3
+mode: enforce
+protected_topics:
+  - name: /camera/image_raw
+    endpoint:
+      reliability: best_effort
+      history: keep_last
+      depth: 10
+    temporal:
+      publisher_policy: pin_first
+      enforce_sequence_order: true
+      enforce_source_timestamp_order: true
+      expected_period_ms: 100
+      period_tolerance_ms: 40
+    payload:
+      extractor_library: libtimefence_image_extractor.so
+      clock_domain: system
+      require_metadata: true
+      enforce_sample_timestamp_order: true
+      maximum_sample_age_ms: 200
+      maximum_future_skew_ms: 20
+    actions:
+      unexpected_publisher: drop
+      sequence_violation: drop
+      timestamp_regression: drop
+      too_fast: drop
+      too_slow: warn
+      payload_metadata_missing: drop
+      sample_timestamp_violation: drop
+      sample_age: drop
+      sample_in_future: drop
+      clock_unavailable: drop
+  - name: /lidar/points
+    endpoint:
+      reliability: best_effort
+      history: keep_last
+      depth: 10
+    temporal:
+      publisher_policy: pin_first
+      enforce_sequence_order: true
+      enforce_source_timestamp_order: true
+      expected_period_ms: 100
+      period_tolerance_ms: 40
+    payload:
+      extractor_library: libtimefence_pointcloud2_extractor.so
+      clock_domain: system
+      require_metadata: true
+      enforce_sample_timestamp_order: true
+      maximum_sample_age_ms: 200
+      maximum_future_skew_ms: 20
+    actions:
+      unexpected_publisher: drop
+      sequence_violation: drop
+      timestamp_regression: drop
+      too_fast: drop
+      too_slow: warn
+      payload_metadata_missing: drop
+      sample_timestamp_violation: drop
+      sample_age: drop
+      sample_in_future: drop
+      clock_unavailable: drop
+# Optional lag check: compare to latest accepted related samples, not pair matching.
+# cohorts:
+#   - name: camera_lidar
+#     topics: [/camera/image_raw, /lidar/points]
+#     maximum_skew_ms: 100.0
+#     action: drop
