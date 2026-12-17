@@ -1,9 +1,9 @@
 # TimeFence
 
 **Runtime Temporal Integrity Enforcement and Recovery in UAV Systems**  
-Research software accompanying DATE 2027 (Design, Automation and Test in Europe).
+TimeFence implementation accompanying DATE 2027 (Design, Automation and Test in Europe) paper with the same title.
 
-TimeFence is a receiver-side temporal integrity enforcement framework for ROS 2. It checks incoming messages against configurable timing contracts before delivering them to protected application nodes. The framework complements DDS QoS and application-level synchronization by checking publisher continuity, message progression, freshness, and delivery rate. Its enforcement architecture can be adapted to different ROS 2 middleware implementations.
+TimeFence is a temporal integrity enforcement framework for ROS 2. It checks incoming messages against configurable timing contracts before delivering them to protected application nodes. The framework complements DDS QoS and application-level synchronization by checking publisher continuity, message progression, freshness, and delivery rate. Its enforcement architecture can be adapted to different ROS 2 middleware implementations.
 
 ## Contents
 
