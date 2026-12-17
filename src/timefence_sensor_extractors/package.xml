@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>timefence_sensor_extractors</name>
+  <version>0.4.0</version>
+  <description>Type-aware sampling-time extractors for TimeFence.</description>
+  <maintainer email="user@example.com">TimeFence</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>builtin_interfaces</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>rosgraph_msgs</depend>
+  <depend>rmw_fastrtps_shared_cpp</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
